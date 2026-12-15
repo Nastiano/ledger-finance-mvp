@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { clp, monthName, useI18n } from '../lib/i18n.ts'
 import { monthlySeries, spendingByCategory } from '../lib/ledger.ts'
+import { useReducedMotion } from '../lib/motion.ts'
 import type { Transaction } from '../lib/types.ts'
 
 const INCOME = 'var(--color-income-mark)'
@@ -27,6 +28,7 @@ function Legend() {
 
 /** Income vs expenses per month; two series, one axis, with a table view. */
 export function MonthlyChart({ transactions, month }: { transactions: readonly Transaction[]; month: string }) {
+  const reduced = useReducedMotion()
   const { m } = useI18n()
   const data = monthlySeries(transactions, month, 6).map((row) => ({ ...row, label: monthName(m.locale, row.month, 'short') }))
   const compact = (v: number) => new Intl.NumberFormat(m.locale, { notation: 'compact', maximumFractionDigits: 1 }).format(v)
@@ -50,8 +52,8 @@ export function MonthlyChart({ transactions, month }: { transactions: readonly T
               labelFormatter={(_, payload) => (payload?.[0] ? monthName(m.locale, payload[0].payload.month) : '')}
               contentStyle={{ borderRadius: 6, border: '1px solid var(--color-rule)', background: 'var(--color-sheet)', fontSize: 13 }}
             />
-            <Bar dataKey="income" fill={INCOME} radius={[4, 4, 0, 0]} maxBarSize={22} />
-            <Bar dataKey="expense" fill={EXPENSE} radius={[4, 4, 0, 0]} maxBarSize={22} />
+            <Bar dataKey="income" fill={INCOME} radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={!reduced} />
+            <Bar dataKey="expense" fill={EXPENSE} radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={!reduced} />
           </BarChart>
         </ResponsiveContainer>
       </div>
