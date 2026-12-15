@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/* Ledger — "account book": cream ledger paper, bottle-green and red ink columns, a gold rule for limits. */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fbf7ee;
+  --color-sheet: #fffdf8;
+  --color-ink: #1f2a24;
+  --color-muted: #5a625c;
+  --color-rule: #e6dfcf;
+  --color-income: #1d6b4f;
+  --color-income-mark: #00806a;
+  --color-expense: #b42f2f;
+  --color-gold: #c9a227;
+  --color-gold-ink: #7a5f0c;
+  --color-frame: #f5f4f0;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+}
+
+/* Account-book ruling on the entries sheet. */
+.ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--color-rule) calc(100% - 1px));
+  background-size: 100% 2.75rem;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-income);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(31 42 36 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
