@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Download, Lock, Plus, RotateCcw, Search } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Budgets } from './components/Budgets.tsx'
 import { CategoryBars, MonthlyChart } from './components/Charts.tsx'
 import { Entries } from './components/Entries.tsx'
@@ -28,6 +28,12 @@ export function App({ store }: { store: LedgerStore }) {
   const [category, setCategory] = useState<Category | 'any'>('any')
   const [editing, setEditing] = useState<{ entry: Transaction | null; key: number } | null>(null)
   const [message, setMessage] = useState('')
+  // Status messages stay readable for a few seconds, then clear (the live region already announced them).
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [message])
   const fail = (error: Error) => setMessage(m.messages.error + error.message)
 
   const range: Range = preset === 'custom' ? custom : presetRange(preset, month)
