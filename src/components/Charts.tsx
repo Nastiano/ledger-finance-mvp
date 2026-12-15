@@ -42,7 +42,7 @@ export function MonthlyChart({ transactions, month }: { transactions: readonly T
       </div>
       <div className="h-56 min-w-0" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} barGap={2} barCategoryGap="28%" margin={{ top: 4, right: 4, bottom: 0, left: -8 }}>
+          <BarChart accessibilityLayer={false} data={data} barGap={2} barCategoryGap="28%" margin={{ top: 4, right: 4, bottom: 0, left: -8 }}>
             <CartesianGrid vertical={false} stroke="var(--color-rule)" />
             <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: 'var(--color-rule)' }} tick={{ fill: 'var(--color-muted)', fontSize: 12 }} />
             <YAxis tickFormatter={compact} tickLine={false} axisLine={false} tick={{ fill: 'var(--color-muted)', fontSize: 12 }} width={48} />
